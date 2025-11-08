@@ -1,0 +1,6 @@
+Flask==3.0.0
+Flask-CORS==4.0.0
+markdown2==2.4.12
+Werkzeug==3.0.1
+python-frontmatter==1.1.0
+watchdog==3.0.0

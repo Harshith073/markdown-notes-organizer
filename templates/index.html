@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Notes Organizer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-book"></i> Markdown Notes</h1>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search notes...">
+                    <button id="clearSearch" class="clear-btn" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="icon-btn" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="newNoteBtn" class="icon-btn primary" title="New note">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <div class="app-body">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-tabs">
+                    <button class="tab-btn active" data-tab="files">
+                        <i class="fas fa-folder"></i> Files
+                    </button>
+                    <button class="tab-btn" data-tab="tags">
+                        <i class="fas fa-tags"></i> Tags
+                    </button>
+                </div>
+
+                <!-- Files Tab -->
+                <div class="tab-content active" id="filesTab">
+                    <div class="sidebar-header">
+                        <h3>Folders</h3>
+                        <button id="newFolderBtn" class="icon-btn-sm" title="New folder">
+                            <i class="fas fa-folder-plus"></i>
+                        </button>
+                    </div>
+                    <div id="folderTree" class="folder-tree"></div>
+
+                    <div class="sidebar-header">
+                        <h3>Recent Notes</h3>
+                    </div>
+                    <div id="notesList" class="notes-list"></div>
+                </div>
+
+                <!-- Tags Tab -->
+                <div class="tab-content" id="tagsTab">
+                    <div class="sidebar-header">
+                        <h3>Tags</h3>
+                    </div>
+                    <div id="tagsList" class="tags-list"></div>
+                </div>
+            </aside>
+
+            <!-- Main editor area -->
+            <main class="main-content">
+                <div id="welcomeScreen" class="welcome-screen">
+                    <div class="welcome-content">
+                        <i class="fas fa-book-open"></i>
+                        <h2>Welcome to Markdown Notes</h2>
+                        <p>Create a new note or open an existing one to get started</p>
+                        <button id="welcomeNewNote" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create Note
+                        </button>
+                    </div>
+                </div>
+
+                <div id="editorScreen" class="editor-screen" style="display: none;">
+                    <!-- Editor header -->
+                    <div class="editor-header">
+                        <input type="text" id="noteTitle" class="note-title" placeholder="Untitled">
+                        <div class="editor-actions">
+                            <button id="deleteNoteBtn" class="icon-btn" title="Delete note">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button id="saveNoteBtn" class="icon-btn primary" title="Save">
+                                <i class="fas fa-save"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tags input -->
+                    <div class="tags-input-container">
+                        <i class="fas fa-tags"></i>
+                        <input type="text" id="tagsInput" placeholder="Add tags (comma-separated)">
+                    </div>
+
+                    <!-- Editor/Preview toggle -->
+                    <div class="view-toggle">
+                        <button class="toggle-btn active" data-view="split">
+                            <i class="fas fa-columns"></i> Split
+                        </button>
+                        <button class="toggle-btn" data-view="edit">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="toggle-btn" data-view="preview">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                    </div>
+
+                    <!-- Editor and preview panes -->
+                    <div class="editor-container">
+                        <div class="editor-pane">
+                            <textarea id="noteEditor" placeholder="Start writing...
+
+Tips:
+- Use [[note-name]] to link to other notes
+- Use #tag to reference tags
+- Write in Markdown format"></textarea>
+                        </div>
+                        <div class="preview-pane">
+                            <div id="preview" class="markdown-preview"></div>
+                        </div>
+                    </div>
+
+                    <!-- Backlinks panel -->
+                    <div class="backlinks-panel">
+                        <h4><i class="fas fa-link"></i> Backlinks</h4>
+                        <div id="backlinksList" class="backlinks-list">
+                            <p class="empty-state">No backlinks yet</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer" id="modalFooter"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/editor.js"></script>
+</body>
+</html>
